@@ -1,0 +1,258 @@
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Scanline overlay */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 229, 255, 0.015) 2px,
+    rgba(0, 229, 255, 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Grid overlay for map areas — barely visible, framing only */
+.grid-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.012) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Glow border utility */
+.hud-border {
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  box-shadow: inset 0 0 12px rgba(0, 229, 255, 0.05), 0 0 8px rgba(0, 229, 255, 0.08);
+}
+
+.hud-border-bright {
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  box-shadow: inset 0 0 20px rgba(0, 229, 255, 0.08), 0 0 15px rgba(0, 229, 255, 0.12);
+}
+
+/* Pulse animation for active elements */
+@keyframes hud-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.hud-pulse {
+  animation: hud-pulse 2s ease-in-out infinite;
+}
+
+/* Glow text */
+.text-glow {
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.5), 0 0 20px rgba(0, 229, 255, 0.2);
+}
+
+/* Marker pulse */
+@keyframes marker-ping {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.marker-ping::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid #00e5ff;
+  animation: marker-ping 2s ease-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #060a12;
+}
+::-webkit-scrollbar-thumb {
+  background: #0a3d4a;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00bcd4;
+}
+
+/* MapLibre dark HUD styling — invert + hue-rotate gives Positron a native dark look */
+.maplibregl-canvas {
+  filter: invert(1) hue-rotate(180deg) brightness(1.05) saturate(0.5);
+}
+
+/* Map vignette overlay — very subtle edge framing only */
+.map-vignette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 60%,
+    rgba(6, 10, 18, 0.2) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* MapLibre control styling to match HUD */
+.maplibregl-ctrl-group {
+  background: rgba(6, 10, 18, 0.9) !important;
+  border: 1px solid rgba(0, 229, 255, 0.25) !important;
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.08) !important;
+}
+
+.maplibregl-ctrl-group button {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.15) !important;
+}
+
+.maplibregl-ctrl-group button:hover {
+  background-color: rgba(0, 229, 255, 0.1) !important;
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: none !important;
+}
+
+.maplibregl-ctrl button .maplibregl-ctrl-icon {
+  filter: invert(1) brightness(0.8) sepia(1) hue-rotate(140deg) saturate(2);
+}
+
+/* MapLibre popup HUD styling */
+.map-popup-hud .maplibregl-popup-content {
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.map-popup-hud .maplibregl-popup-tip {
+  border-top-color: rgba(0, 229, 255, 0.5);
+}
+
+/* Popup entrance animation */
+.map-popup-hud {
+  animation: popup-enter 200ms ease-out;
+}
+
+@keyframes popup-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HUD corner bracket accents — no position override; parent must already be positioned */
+.hud-corners {}
+.hud-corners::before,
+.hud-corners::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 5;
+}
+.hud-corners::before {
+  top: 0;
+  left: 0;
+  border-top: 2px solid rgba(0, 229, 255, 0.5);
+  border-left: 2px solid rgba(0, 229, 255, 0.5);
+}
+.hud-corners::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid rgba(0, 229, 255, 0.5);
+  border-right: 2px solid rgba(0, 229, 255, 0.5);
+}
+
+/* Map glow border */
+.map-glow-border {
+  box-shadow: inset 0 0 20px rgba(0, 229, 255, 0.06), inset 0 0 4px rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+}
+
+/* Selected marker pulse ring */
+@keyframes selected-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3);
+    opacity: 0;
+  }
+}
+.marker-selected-pulse::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--marker-color, #00e5ff);
+  animation: selected-pulse 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+/* Marker hover glow */
+.marker-hover-glow {
+  transition: transform 150ms ease, filter 150ms ease;
+}
+.marker-hover-glow:hover {
+  transform: scale(1.25);
+  filter: brightness(1.4);
+}
+
+/* Region center pulse dot — overview sector map */
+@keyframes region-pulse {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.4; }
+}
+.region-pulse {
+  animation: region-pulse 3s ease-in-out infinite;
+}
+
+/* Region label chip */
+@keyframes chip-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.region-label-chip {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.region-label-chip .chip-dot {
+  animation: chip-pulse 2s ease-in-out infinite;
+}
+
+/* Coordinate tick cursor */
+@keyframes coord-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.coord-tick::after {
+  content: '█';
+  animation: coord-blink 1s step-end infinite;
+  margin-left: 2px;
+  font-size: 0.7em;
+}
